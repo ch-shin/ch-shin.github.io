@@ -9,3 +9,5 @@ linkedin: https://www.linkedin.com/in/changho-shin/
 cv: /assets/cv/cv_chshin.pdf
 twitter: https://twitter.com/Changho_Shin_
 theme: jekyll-theme-minimal
+exclude:
+  - website-backups
