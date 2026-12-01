@@ -9,15 +9,13 @@ date: 2026-11-30 21:41:21 -0500
 math: true
 ---
 
-<p class="post-deck">We study three writing patterns in machine-learning papers, compare human and LLM drafts, and test whether targeted prompting improves the resulting prose.</p>
-
-<p><a href="https://github.com/ch-shin/fluent-yet-hard-to-follow">Data and code</a> · <a href="#cite-this-post">Cite this post</a></p>
+<p><a href="https://github.com/ch-shin/fluent-yet-hard-to-follow">Data and code</a></p>
 
 If you've reviewed for a major ML conference recently, you're probably familiar with the frustration of reading "AI slop." Yet the problem extends beyond fully AI-generated submissions. We often encounter similar difficulties even in papers where human researchers use LLMs to draft or polish their own ideas.
 
 A typical reading experience goes like this. Already in the abstract, unfamiliar concepts appear without sufficient buildup, sentences are packed with numerical details, and ideas jump from one to another without clear connections. It is surprisingly hard to tell what the paper actually does. A few sentences into the Introduction, you find yourself struggling to understand how one sentence relates to the next. By then, you have little appetite for reading the rest of the paper.
 
-Where do these reading difficulties come from? Recent work has begun to characterize how LLMs are changing scientific writing, documenting changes in vocabulary, word familiarity, concreteness, and sentence-level readability <span class="post-citation">[<a href="#ref-kobak2025delving">2</a>, <a href="#ref-miletic2026what">1</a>]</span>, as well as structural problems in AI-generated scientific papers <span class="post-citation">[<a href="#ref-oh2026scislop">15</a>]</span>. In this post, we identify three recurring writing patterns that may make technical explanations difficult to follow, investigate how they relate to LLM-assisted writing, and examine whether simple prompting strategies can mitigate them.
+Where do these reading difficulties come from? Recent work has begun to characterize how LLMs are changing scientific writing, documenting changes in vocabulary, word familiarity, concreteness, and sentence-level readability <span class="post-citation">[<a href="#ref-kobak2025delving">1</a>, <a href="#ref-miletic2026what">2</a>]</span>, as well as structural problems in AI-generated scientific papers <span class="post-citation">[<a href="#ref-oh2026scislop">3</a>]</span>. In this post, we identify three recurring writing patterns that may make technical explanations difficult to follow, investigate how they relate to LLM-assisted writing, and examine whether simple prompting strategies can mitigate them.
 
 ---
 
@@ -42,7 +40,7 @@ This cognitive asymmetry offers one possible explanation for the difficulties we
 
 Understanding a new technical concept often requires more than knowing its formal definition. Readers need to understand why the concept is introduced, what problem it addresses, and how it relates to concepts they already know. Human authors often facilitate this process by starting with a motivating question, a familiar example, or a simplified setting before moving toward a more formal description. We refer to this gradual buildup as ramp-up.
 
-Without such preparation, readers may encounter several unfamiliar terms and mathematical objects before understanding their purpose. They must keep track of these partially understood concepts while waiting for the information that makes sense of them, placing additional demands on their working memory <span class="post-citation">[<a href="#ref-sweller1988cognitive">3</a>, <a href="#ref-kintsch1998comprehension">4</a>]</span>.
+Without such preparation, readers may encounter several unfamiliar terms and mathematical objects before understanding their purpose. They must keep track of these partially understood concepts while waiting for the information that makes sense of them, placing additional demands on their working memory <span class="post-citation">[<a href="#ref-sweller1988cognitive">4</a>, <a href="#ref-kintsch1998comprehension">5</a>]</span>.
 
 LLM-generated technical writing often appears to skip this buildup. Instead of developing the reader's intuition, it jumps directly into architectural specifications, mathematical notation, or dense technical descriptions.
 
@@ -75,7 +73,7 @@ To examine how No Ramp-Up varies across papers and over time, we need a way to m
 <details markdown="1">
 <summary>Technical details: Measuring No Ramp-Up</summary>
 
-We use three lexical measures as proxies for No Ramp-Up and aggregate them into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">9</a>]</span>. Unless otherwise specified, the section-based measurements use extracted opening passages rather than complete sections; the extraction procedure is described in Appendix A.
+We use three lexical measures as proxies for No Ramp-Up and aggregate them into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">6</a>]</span>. Unless otherwise specified, the section-based measurements use extracted opening passages rather than complete sections; the extraction procedure is described in Appendix A.
 
 **1. Missing Examples & Intuition.** We measure the frequency of explicit cues associated with examples, intuition, and contextual framing in the Introduction and Method passages. We use 21 case-insensitive patterns, including:
 
@@ -133,7 +131,7 @@ To investigate this pattern at scale, we measure how frequently numerical expres
 <details markdown="1">
 <summary>Technical details: Measuring Narrative Clutter</summary>
 
-We use three measures of numerical and statistical density as proxies for Narrative Clutter and aggregate them into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">9</a>]</span>.
+We use three measures of numerical and statistical density as proxies for Narrative Clutter and aggregate them into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">6</a>]</span>.
 
 **1. Seed & Statistical Test Rate.** We count mentions of routine experimental and statistical reporting details across the main body of a paper, including:
 
@@ -165,7 +163,7 @@ Unlike the first measure, which covers the entire main body, the latter two focu
 
 ### Broken Flow: Sentences That Do Not Connect
 
-Understanding a technical explanation requires readers to integrate new information with what they have understood so far. A well-written paragraph facilitates this process by connecting each new idea to something introduced earlier. This principle is often described as the *given–new structure* of discourse: writers introduce new information by relating it to information already familiar to the reader <span class="post-citation">[<a href="#ref-haviland1974given">6</a>, <a href="#ref-zwaan1998situation">5</a>]</span>.
+Understanding a technical explanation requires readers to integrate new information with what they have understood so far. A well-written paragraph facilitates this process by connecting each new idea to something introduced earlier. This principle is often described as the *given–new structure* of discourse: writers introduce new information by relating it to information already familiar to the reader <span class="post-citation">[<a href="#ref-haviland1974given">8</a>, <a href="#ref-zwaan1998situation">9</a>]</span>.
 
 One particularly frustrating characteristic of LLM-generated writing is that this continuity is often weak. Even when individual sentences are understandable, readers may struggle to figure out how successive sentences relate to one another.
 
@@ -198,7 +196,7 @@ To approximate this pattern at scale, we examine how frequently words are reused
 <details markdown="1">
 <summary>Technical details: Measuring Broken Flow</summary>
 
-We use two types of lexical measures to capture word reuse at different scales. Applying them to different extracted passages yields three signals, which we aggregate into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">9</a>]</span>.
+We use two types of lexical measures to capture word reuse at different scales. Applying them to different extracted passages yields three signals, which we aggregate into a single index using a latent variable model <span class="post-citation">[<a href="#ref-shin2022universalizing">6</a>]</span>.
 
 **1. Inverted Adjacent Lexical Overlap.** To measure lexical continuity between consecutive sentences, we compute the Jaccard similarity between their content-word sets. Let <span markdown="0">\(W_i\)</span> denote the set of lowercased alphabetic words of at least three characters in sentence <span markdown="0">\(i\)</span>, excluding English stop words. For a passage containing <span markdown="0">\(N\)</span> sentences, we compute
 
@@ -209,7 +207,7 @@ $$
 
 Higher values indicate less word reuse between consecutive sentences. We compute this measure separately for the extracted Method and Experiments passages, yielding two signals, <span markdown="0">\(m_1\)</span> and <span markdown="0">\(m_2\)</span>.
 
-**2. Narrative Vocabulary Diversity (MATTR-50).** To measure word reuse over a broader local context, we use the moving-average type-token ratio <span class="post-citation">[<a href="#ref-covington2010cutting">8</a>]</span>. We slide a 50-word window over the lowercased alphabetic tokens of at least three characters in the concatenated Abstract, Introduction, and Method passages (reducing to whole-passage type-token ratio when a passage has 20–50 eligible tokens). Let <span markdown="0">\(V_j\)</span> denote the set of distinct words in window <span markdown="0">\(j\)</span> and <span markdown="0">\(K\)</span> the number of windows. We compute
+**2. Narrative Vocabulary Diversity (MATTR-50).** To measure word reuse over a broader local context, we use the moving-average type-token ratio <span class="post-citation">[<a href="#ref-covington2010cutting">10</a>]</span>. We slide a 50-word window over the lowercased alphabetic tokens of at least three characters in the concatenated Abstract, Introduction, and Method passages (reducing to whole-passage type-token ratio when a passage has 20–50 eligible tokens). Let <span markdown="0">\(V_j\)</span> denote the set of distinct words in window <span markdown="0">\(j\)</span> and <span markdown="0">\(K\)</span> the number of windows. We compute
 
 $$
 m_3 = \frac{1}{K}\sum_{j=1}^{K}\frac{|V_j|}{50}.
@@ -227,7 +225,7 @@ Having introduced three recurring writing patterns and their quantitative measur
 
 ### Comparing Human-Written and AI-Generated Papers
 
-We examine two collections of AI-generated scientific papers, Agents4Science <span class="post-citation">[<a href="#ref-agents4science2025">14</a>]</span> and FARS <span class="post-citation">[<a href="#ref-tang2026fars">13</a>]</span>, using manuscripts collected in SciSlopBench <span class="post-citation">[<a href="#ref-oh2026scislop">15</a>]</span>. We compare them with two human comparison collections: ICLR papers from before widespread LLM adoption and ML papers labeled as human-written by the benchmark and matched to the research topics in FARS. We compute the three writing indices introduced above for each paper.
+We examine two collections of AI-generated scientific papers, Agents4Science <span class="post-citation">[<a href="#ref-agents4science2025">11</a>]</span> and FARS <span class="post-citation">[<a href="#ref-tang2026fars">12</a>]</span>, using manuscripts collected in SciSlopBench <span class="post-citation">[<a href="#ref-oh2026scislop">3</a>]</span>. We compare them with two human comparison collections: ICLR papers from before widespread LLM adoption and ML papers labeled as human-written by the benchmark and matched to the research topics in FARS. We compute the three writing indices introduced above for each paper.
 
 <figure class="l-body">
   <img src="{{ '/assets/img/blog/fluent-yet-hard-to-follow/fig1_cohort_indices.png' | relative_url }}" alt="Figure 1: Writing patterns in human-written and AI-generated papers. Higher scores indicate stronger presence of the textual properties associated with each writing pattern. AI-generated papers score higher across all three indices than their human-written counterparts. Error bars indicate 95% bootstrap confidence intervals." style="width:100%; border-radius:6px;" />
@@ -326,7 +324,7 @@ For each source paper, we average the measurements across the three LLM drafts a
 <details markdown="1">
 <summary>Additional analysis: FARS peer-review ratings</summary>
 
-We also examine the relationship between the three writing indices and human peer-review ratings using the FARS Paper Reviews dataset <span class="post-citation">[<a href="#ref-analemma2026farsreviews">16</a>]</span>. Our analysis includes 276 reviews covering 119 AI-generated ML papers.
+We also examine the relationship between the three writing indices and human peer-review ratings using the FARS Paper Reviews dataset <span class="post-citation">[<a href="#ref-analemma2026farsreviews">13</a>]</span>. Our analysis includes 276 reviews covering 119 AI-generated ML papers.
 
 We compute Spearman rank correlations between each writing index and the paper-level average review ratings.
 
@@ -355,7 +353,7 @@ Have these writing patterns become more common as LLMs have become widely used i
 
 Interestingly, the three indices follow different trajectories. **No Ramp-Up** increases steadily following the introduction of ChatGPT, while **Broken Flow** rises particularly sharply between ICLR 2025 and 2026. **Narrative Clutter**, in contrast, remains relatively stable for several years before increasing substantially in the most recent submissions.
 
-One possible explanation for the delayed increase in Narrative Clutter is the evolution of LLM-assisted research workflows. With chat-based writing assistance, researchers typically select which technical information and experimental results to provide to the model. The introduction of Claude Code in February 2025 <span class="post-citation">[<a href="#ref-anthropic2025claudecode">17</a>]</span> and Codex CLI in April 2025 <span class="post-citation">[<a href="#ref-openai2025codexcli">18</a>]</span> made a different workflow more accessible: agents can directly inspect experimental logs, retrieve numerical results, and edit LaTeX manuscripts within the same research workspace. This potentially bypasses some of the information selection that human authors would otherwise perform.
+One possible explanation for the delayed increase in Narrative Clutter is the evolution of LLM-assisted research workflows. With chat-based writing assistance, researchers typically select which technical information and experimental results to provide to the model. The introduction of Claude Code in February 2025 <span class="post-citation">[<a href="#ref-anthropic2025claudecode">14</a>]</span> and Codex CLI in April 2025 <span class="post-citation">[<a href="#ref-openai2025codexcli">15</a>]</span> made a different workflow more accessible: agents can directly inspect experimental logs, retrieve numerical results, and edit LaTeX manuscripts within the same research workspace. This potentially bypasses some of the information selection that human authors would otherwise perform.
 
 Notably, ICLR 2026 was the first submission cycle following the introduction of these tools, while ICLR 2027 followed more than a year of their availability. This timing is consistent with our earlier observations: opening vocabulary density and local vocabulary diversity increase when LLMs draft from technical notes, whereas excessive numerical reporting is particularly apparent in complete AI-generated manuscripts. However, since we do not observe the actual writing workflows behind individual ICLR submissions, this explanation remains a hypothesis.
 
@@ -478,11 +476,11 @@ In this post, we examined three recurring patterns in LLM-generated scientific w
 
 What these patterns have in common is that they leave more work to the reader. Readers must make sense of unfamiliar concepts without sufficient preparation, identify important findings among numerous details, and recover relationships between ideas that the text leaves implicit. Generating technically accurate prose is therefore different from constructing an explanation that accounts for the reader's knowledge and cognitive limitations.
 
-None of this means that LLMs cannot be effective writing tools. Indeed, human readers sometimes find LLM-edited scientific prose easier to understand <span class="post-citation">[<a href="#ref-miletic2026what">1</a>]</span>, and negative reactions to AI-generated content are not necessarily driven by its quality alone <span class="post-citation">[<a href="#ref-so2026slop">21</a>]</span>. Rather than dismissing AI-assisted writing altogether, we believe it is more productive to identify specific shortcomings and investigate how to address them. We see three promising research directions:
+None of this means that LLMs cannot be effective writing tools. Indeed, human readers sometimes find LLM-edited scientific prose easier to understand <span class="post-citation">[<a href="#ref-miletic2026what">2</a>]</span>, and negative reactions to AI-generated content are not necessarily driven by its quality alone <span class="post-citation">[<a href="#ref-so2026slop">16</a>]</span>. Rather than dismissing AI-assisted writing altogether, we believe it is more productive to identify specific shortcomings and investigate how to address them. We see three promising research directions:
 
 - **Inference-time interventions for better writing.** Our prompting experiment suggests that identifying specific writing patterns can help us design more effective instructions than simply asking an LLM to write clearly. Beyond prompting, writing harnesses could decompose the writing process into stages: developing intuition, organizing technical concepts, selecting relevant evidence, and checking continuity across paragraphs. Systematically characterizing writing failure modes and designing interventions around them may offer practical improvements without retraining the underlying models.
-- **Understanding the origins of these writing patterns.** Why do LLMs develop these habits in the first place? Training on different tasks can affect other model capabilities <span class="post-citation">[<a href="#ref-dong2024abilities">10</a>, <a href="#ref-huang2026larger">11</a>]</span>. Could training for long-horizon agentic tasks also change how LLMs communicate technical information? Studying how writing behavior evolves across training stages could inform the design of training data and objectives for clearer scientific explanations.
-- **Modeling the human reader.** A more fundamental direction is to develop models of how humans acquire and integrate information from technical explanations. Recent discussions on user simulation highlight the challenges of modeling humans with different prior knowledge and limited working memory <span class="post-citation">[<a href="#ref-lin2025usersimulators">19</a>, <a href="#ref-tomlin2025usersimulators">20</a>]</span>. A sufficiently realistic reader simulator could provide feedback on what a reader understands at each point in a paper, which prerequisites are missing, and where the explanation becomes difficult to follow. Such simulators could potentially serve as training environments for improving the scientific communication capabilities of frontier models. As these models become capable of producing increasingly complex scientific work, their ability to communicate that work within human cognitive limits may also become essential for scalable oversight <span class="post-citation">[<a href="#ref-bowman2022measuring">12</a>]</span>.
+- **Understanding the origins of these writing patterns.** Why do LLMs develop these habits in the first place? Training on different tasks can affect other model capabilities <span class="post-citation">[<a href="#ref-dong2024abilities">17</a>, <a href="#ref-huang2026larger">18</a>]</span>. Could training for long-horizon agentic tasks also change how LLMs communicate technical information? Studying how writing behavior evolves across training stages could inform the design of training data and objectives for clearer scientific explanations.
+- **Modeling the human reader.** A more fundamental direction is to develop models of how humans acquire and integrate information from technical explanations. Recent discussions on user simulation highlight the challenges of modeling humans with different prior knowledge and limited working memory <span class="post-citation">[<a href="#ref-lin2025usersimulators">19</a>, <a href="#ref-tomlin2025usersimulators">20</a>]</span>. A sufficiently realistic reader simulator could provide feedback on what a reader understands at each point in a paper, which prerequisites are missing, and where the explanation becomes difficult to follow. Such simulators could potentially serve as training environments for improving the scientific communication capabilities of frontier models. As these models become capable of producing increasingly complex scientific work, their ability to communicate that work within human cognitive limits may also become essential for scalable oversight <span class="post-citation">[<a href="#ref-bowman2022measuring">21</a>]</span>.
 
 We argue that as AI systems produce increasingly complex scientific work, helping humans understand that work becomes an important research problem in its own right. **AI's ability to explain science must keep pace with its ability to do science.**
 
@@ -517,14 +515,14 @@ The archive does not identify a uniform manuscript revision for every submission
 
 #### Human-written and AI-generated paper collections
 
-We compare four collections comprising 964 papers. We use the pre-2023 ICLR collection as a historical human baseline, and take the remaining three collections from SciSlopBench <span class="post-citation">[<a href="#ref-oh2026scislop">15</a>]</span>.
+We compare four collections comprising 964 papers. We use the pre-2023 ICLR collection as a historical human baseline, and take the remaining three collections from SciSlopBench <span class="post-citation">[<a href="#ref-oh2026scislop">3</a>]</span>.
 
 | Collection | Papers | Source |
 |---|---:|---|
 | Pre-2023 Human ICLR | 500 | ICLR 2018–2022 |
 | FARS Topic-Matched Human | 143 | SciSlopBench human papers paired with FARS |
-| Agents4Science | 178 | Computer & Data Sciences papers from Agents4Science 2025 <span class="post-citation">[<a href="#ref-agents4science2025">14</a>]</span> |
-| FARS | 143 | AI-generated ML papers from FARS <span class="post-citation">[<a href="#ref-tang2026fars">13</a>]</span> |
+| Agents4Science | 178 | Computer & Data Sciences papers from Agents4Science 2025 <span class="post-citation">[<a href="#ref-agents4science2025">11</a>]</span> |
+| FARS | 143 | AI-generated ML papers from FARS <span class="post-citation">[<a href="#ref-tang2026fars">12</a>]</span> |
 
 SciSlopBench provides a one-to-one pairing between the 143 FARS papers and human papers on similar topics. We use these pairs as supplied by the benchmark. The human papers span multiple venues and years, including the LLM era; we rely on the benchmark's authorship labels rather than independently establishing the absence of AI assistance. Topic matching does not control for all differences in research or manuscript production.
 
@@ -532,7 +530,7 @@ The 500 historical ICLR papers were originally sampled for a comparison with 500
 
 We match the two groups by main-text length using 500-word bins. In each bin, the smaller eligible group determines the maximum number of pairs. We allocate the 500 pairs proportionally across bins and randomly sample that number from each group (seed 2027). After matching, their average lengths in the text extraction used for matching are 4,996 and 4,997 words, respectively. The desk-rejected collection has no verified AI authorship information and is used only as an observational reference.
 
-For the supplementary review-score analysis, we use the FARS Paper Reviews dataset <span class="post-citation">[<a href="#ref-analemma2026farsreviews">16</a>]</span>. Human reviews are available for 119 of the 143 FARS papers, giving 276 reviews in total. This evaluation concerns AI-generated research and does not provide a human-written comparison group reviewed under the same protocol.
+For the supplementary review-score analysis, we use the FARS Paper Reviews dataset <span class="post-citation">[<a href="#ref-analemma2026farsreviews">13</a>]</span>. Human reviews are available for 119 of the 143 FARS papers, giving 276 reviews in total. This evaluation concerns AI-generated research and does not provide a human-written comparison group reviewed under the same protocol.
 
 #### Text extraction and measurement scope
 
@@ -649,7 +647,7 @@ The increases persist within every length group, although the relative sizes of 
 <details markdown="1">
 <summary>Appendix C — Construction of the Writing Indices</summary>
 
-We aggregate the three measurements associated with each writing pattern using the Gaussian continuous label model from Universal Weak Supervision <span class="post-citation">[<a href="#ref-shin2022universalizing">9</a>]</span>. The idea is to estimate aggregation weights from the relationships among the observed measurements without requiring human annotations for the underlying writing pattern.
+We aggregate the three measurements associated with each writing pattern using the Gaussian continuous label model from Universal Weak Supervision <span class="post-citation">[<a href="#ref-shin2022universalizing">6</a>]</span>. The idea is to estimate aggregation weights from the relationships among the observed measurements without requiring human annotations for the underlying writing pattern.
 
 #### Standardizing the measurements
 
@@ -877,25 +875,25 @@ We do not use LLM-based prerequisite or missing-bridge diagnostics in the primar
 
 <h2 id="references">References</h2>
 <ol class="post-references">
-  <li id="ref-miletic2026what">Miletić, Filip and Falk, Neele (2026). What Are LLMs Doing to Scientific Communication? Measuring Changes in Writing Practices and Reading Experience. <em>Proceedings of the Language Resources and Evaluation Conference (LREC)</em>, 1811–1830.</li>
   <li id="ref-kobak2025delving">Kobak, Dmitry and González-Márquez, Rita and Horvát, Emőke-Ágnes and Lause, Jan (2025). Delving into LLM-assisted writing in biomedical publications through excess vocabulary. <em>Science Advances</em>, 11(27), eadt3813.</li>
+  <li id="ref-miletic2026what">Miletić, Filip and Falk, Neele (2026). What Are LLMs Doing to Scientific Communication? Measuring Changes in Writing Practices and Reading Experience. <em>Proceedings of the Language Resources and Evaluation Conference (LREC)</em>, 1811–1830.</li>
+  <li id="ref-oh2026scislop">Oh, Yerim and Lee, Young-Jun and Ahn, Jaewoo and Kim, Gunhee and Kang, Dongyeop (2026). Science or Slop?: Benchmarking and Mitigating Scientific Slop in AI-Generated Papers. <em>arXiv preprint arXiv:2610.00531</em>.</li>
   <li id="ref-sweller1988cognitive">Sweller, John (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.</li>
   <li id="ref-kintsch1998comprehension">Kintsch, Walter (1998). Comprehension: A Paradigm for Cognition. <em>Cambridge University Press</em>.</li>
-  <li id="ref-zwaan1998situation">Zwaan, Rolf A. and Radvansky, Gabriel A. (1998). Situation Models in Language Comprehension and Memory. <em>Psychological Bulletin</em>, 123(2), 162–185.</li>
-  <li id="ref-haviland1974given">Haviland, Susan E. and Clark, Herbert H. (1974). What&#x27;s New? Acquiring New Information as a Process in Comprehension. <em>Journal of Verbal Learning and Verbal Behavior</em>, 13(5), 512–521.</li>
-  <li id="ref-halliday1985spoken">Halliday, M. A. K. (1985). Spoken and Written Language. <em>Deakin University Press</em>.</li>
-  <li id="ref-covington2010cutting">Covington, Michael A. and McFall, Joe D. (2010). Cutting the Gordian Knot: The Moving-Average Type-Token Ratio (MATTR). <em>Journal of Quantitative Linguistics</em>, 17(2), 94–100.</li>
   <li id="ref-shin2022universalizing">Shin, Changho and Li, Winfred and Vishwakarma, Harit and Roberts, Nicholas and Sala, Frederic (2022). Universalizing Weak Supervision. <em>International Conference on Learning Representations (ICLR)</em>.</li>
-  <li id="ref-dong2024abilities">Dong, Guanting and Yuan, Hongyi and Lu, Keming and Li, Chengpeng and Xue, Mingfeng and Liu, Dayiheng and Wang, Wei and Yuan, Zheng and Zhou, Chang and Zhou, Jingren (2024). How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition. <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)</em>, 177–207.</li>
-  <li id="ref-huang2026larger">Huang, Jing and Wurgaft, Daniel and Bansal, Rachit and Ruis, Laura and Saphra, Naomi and Alvarez-Melis, David and Lampinen, Andrew Kyle and Potts, Christopher and Lubana, Ekdeep Singh (2026). Why Larger Models Learn More: Effects of Capacity, Interference, and Rare-Task Retention. <em>arXiv preprint arXiv:2605.29548</em>.</li>
-  <li id="ref-bowman2022measuring">Bowman, Samuel R. and Hyun, Jeeyoon and Perez, Ethan and Chen, Edwin and Pettit, Craig and Heiner, Scott and Lukošiūtė, Kamilė and Askell, Amanda and others (2022). Measuring Progress on Scalable Oversight for Large Language Models. <em>arXiv preprint arXiv:2211.03540</em>.</li>
-  <li id="ref-tang2026fars">Qiong Tang and Tianxiang Sun and Xiangkun Hu and Xiangyang Liu and Yiran Chen and Yunfan Shao and Bobo Li and Changze Lv and Cheng Xu and Chengsong Huang and Chunyang Li and Dizhan Xue and Hao Bai and Haodong Duan and Hengquan Guo and Hongyang He and Hongyi Chen and Hui Shen and Jiahao Yuan and Jiankai Sun and Jikang Cheng and Jinfeng Xu and Jingqi Tong and Jingye Chen and Jinxiu Liu and Jixuan Leng and Junchi Yu and Kaixun Jiang and Kun Xiang and Kunpeng Yao and Lang Feng and Liangqi Yuan and Longsen Gao and Meng Li and Qi Jia and Qiushi Sun and Shengyuan Ding and Shizhan Gong and Siru Zhong and Terry Jingchen Zhang and Tianle Gu and Tianyi Liang and Weijie Liu and Weikai Yang and Weizhi Fei and Xin Wang and Xinpeng Liu and Xuanwen Ding and Yihong Tang and Yuanli Wang and Yukun Jiang and Yuming Yang and Zhengbao He and Zhikai Chen and Zhikun Xu and Zhuang Li and Zihao Huang (2026). FARS: A Fully Automated Research System Deployed at Scale. <em>arXiv preprint arXiv:2606.31651</em>.</li>
+  <li id="ref-halliday1985spoken">Halliday, M. A. K. (1985). Spoken and Written Language. <em>Deakin University Press</em>.</li>
+  <li id="ref-haviland1974given">Haviland, Susan E. and Clark, Herbert H. (1974). What&#x27;s New? Acquiring New Information as a Process in Comprehension. <em>Journal of Verbal Learning and Verbal Behavior</em>, 13(5), 512–521.</li>
+  <li id="ref-zwaan1998situation">Zwaan, Rolf A. and Radvansky, Gabriel A. (1998). Situation Models in Language Comprehension and Memory. <em>Psychological Bulletin</em>, 123(2), 162–185.</li>
+  <li id="ref-covington2010cutting">Covington, Michael A. and McFall, Joe D. (2010). Cutting the Gordian Knot: The Moving-Average Type-Token Ratio (MATTR). <em>Journal of Quantitative Linguistics</em>, 17(2), 94–100.</li>
   <li id="ref-agents4science2025">{Agents4Science} (2025). Open Conference of AI Agents for Science.</li>
-  <li id="ref-oh2026scislop">Oh, Yerim and Lee, Young-Jun and Ahn, Jaewoo and Kim, Gunhee and Kang, Dongyeop (2026). Science or Slop?: Benchmarking and Mitigating Scientific Slop in AI-Generated Papers. <em>arXiv preprint arXiv:2610.00531</em>.</li>
+  <li id="ref-tang2026fars">Qiong Tang and Tianxiang Sun and Xiangkun Hu and Xiangyang Liu and Yiran Chen and Yunfan Shao and Bobo Li and Changze Lv and Cheng Xu and Chengsong Huang and Chunyang Li and Dizhan Xue and Hao Bai and Haodong Duan and Hengquan Guo and Hongyang He and Hongyi Chen and Hui Shen and Jiahao Yuan and Jiankai Sun and Jikang Cheng and Jinfeng Xu and Jingqi Tong and Jingye Chen and Jinxiu Liu and Jixuan Leng and Junchi Yu and Kaixun Jiang and Kun Xiang and Kunpeng Yao and Lang Feng and Liangqi Yuan and Longsen Gao and Meng Li and Qi Jia and Qiushi Sun and Shengyuan Ding and Shizhan Gong and Siru Zhong and Terry Jingchen Zhang and Tianle Gu and Tianyi Liang and Weijie Liu and Weikai Yang and Weizhi Fei and Xin Wang and Xinpeng Liu and Xuanwen Ding and Yihong Tang and Yuanli Wang and Yukun Jiang and Yuming Yang and Zhengbao He and Zhikai Chen and Zhikun Xu and Zhuang Li and Zihao Huang (2026). FARS: A Fully Automated Research System Deployed at Scale. <em>arXiv preprint arXiv:2606.31651</em>.</li>
   <li id="ref-analemma2026farsreviews">{Analemma AI} (2026). FARS Paper Reviews.</li>
   <li id="ref-anthropic2025claudecode">{Anthropic} (2025). Claude 3.7 Sonnet and Claude Code.</li>
   <li id="ref-openai2025codexcli">{OpenAI} (2025). Introducing OpenAI o3 and o4-mini.</li>
+  <li id="ref-so2026slop"> (2026). AI `slop&#x27; is a social judgement. <em>Nature Human Behaviour</em>.</li>
+  <li id="ref-dong2024abilities">Dong, Guanting and Yuan, Hongyi and Lu, Keming and Li, Chengpeng and Xue, Mingfeng and Liu, Dayiheng and Wang, Wei and Yuan, Zheng and Zhou, Chang and Zhou, Jingren (2024). How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition. <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)</em>, 177–207.</li>
+  <li id="ref-huang2026larger">Huang, Jing and Wurgaft, Daniel and Bansal, Rachit and Ruis, Laura and Saphra, Naomi and Alvarez-Melis, David and Lampinen, Andrew Kyle and Potts, Christopher and Lubana, Ekdeep Singh (2026). Why Larger Models Learn More: Effects of Capacity, Interference, and Rare-Task Retention. <em>arXiv preprint arXiv:2605.29548</em>.</li>
   <li id="ref-lin2025usersimulators">Lin, Jessy and Tomlin, Nicholas (2025). User Simulators Bridge RL with Real-World Interaction.</li>
   <li id="ref-tomlin2025usersimulators">Tomlin, Nicholas and Lin, Jessy (2025). What Does It Take to Build a Human-Like User Simulator?.</li>
-  <li id="ref-so2026slop"> (2026). AI `slop&#x27; is a social judgement. <em>Nature Human Behaviour</em>.</li>
+  <li id="ref-bowman2022measuring">Bowman, Samuel R. and Hyun, Jeeyoon and Perez, Ethan and Chen, Edwin and Pettit, Craig and Heiner, Scott and Lukošiūtė, Kamilė and Askell, Amanda and others (2022). Measuring Progress on Scalable Oversight for Large Language Models. <em>arXiv preprint arXiv:2211.03540</em>.</li>
 </ol>
