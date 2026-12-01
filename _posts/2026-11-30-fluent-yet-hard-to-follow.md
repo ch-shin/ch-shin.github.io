@@ -868,10 +868,12 @@ We do not use LLM-based prerequisite or missing-bridge diagnostics in the primar
 <aside class="citation-box" aria-labelledby="cite-this-post">
   <h2 id="cite-this-post">Cite this post</h2>
   <p><a href="https://ch-shin.github.io/blog/fluent-yet-hard-to-follow/"><cite>Why Are AI-Assisted ML Papers So Hard to Follow?</cite></a></p>
-  <pre><code>@misc{fluent-yet-hard-to-follow,
-  title = {Why Are {AI}-Assisted {ML} Papers So Hard to Follow?},
-  year = {2026},
-  url = {https://ch-shin.github.io/blog/fluent-yet-hard-to-follow/}
+  <pre><code>@article{shin2026fluent,
+  title   = "Why Are {AI}-Assisted {ML} Papers So Hard to Follow?",
+  author  = "Shin, Changho",
+  year    = "2026",
+  month   = "November",
+  url     = "https://ch-shin.github.io/blog/fluent-yet-hard-to-follow/"
 }</code></pre>
 </aside>
 
