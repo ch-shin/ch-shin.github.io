@@ -863,6 +863,8 @@ We do not use LLM-based prerequisite or missing-bridge diagnostics in the primar
 
 </details>
 
+<p><a href="https://github.com/ch-shin/fluent-yet-hard-to-follow">Data and code on GitHub</a></p>
+
 <aside class="citation-box" aria-labelledby="cite-this-post">
   <h2 id="cite-this-post">Cite this post</h2>
   <p><a href="https://ch-shin.github.io/blog/fluent-yet-hard-to-follow/"><cite>Why Are AI-Assisted ML Papers So Hard to Follow?</cite></a></p>
