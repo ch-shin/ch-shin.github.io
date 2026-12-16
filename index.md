@@ -31,13 +31,13 @@ My research explores how humans can effectively guide increasingly capable AI sy
 
 ### Recent Work
 
-[P3] Modeling Student Arithmetic Reasoning by Distilling Cognitive Priors into Language Models, _Under Review_ <br/>
+Modeling Student Arithmetic Reasoning by Distilling Cognitive Priors into Language Models, _Under Review_ <br/>
 Max Gupta\*, **Changho Shin\***, Brenden Lake, Tammy Kwan
 
-[P2] [VoirDire: Counterfactual Calibration for Reliable LLM-as-a-Judge Aggregation](https://arxiv.org/abs/2611.00491), _arXiv preprint, 2026_ <br/>
+[VoirDire: Counterfactual Calibration for Reliable LLM-as-a-Judge Aggregation](https://arxiv.org/abs/2611.00491), _arXiv preprint, 2026_ <br/>
 **Changho Shin**, Frederic Sala
 
-[P1] [Compositional Self-Improvement: Promises and Pitfalls](https://arxiv.org/abs/2611.00452), _arXiv preprint, 2026_ <br/>
+[Compositional Self-Improvement: Promises and Pitfalls](https://arxiv.org/abs/2611.00452), _arXiv preprint, 2026_ <br/>
 **Changho Shin**, Daiwei Chen, Brenden Lake, Frederic Sala, Ramya Korlakai Vinayak
 
 <!-- ### Doctoral Thesis
@@ -45,67 +45,22 @@ Max Gupta\*, **Changho Shin\***, Brenden Lake, Tammy Kwan
 Ph.D. Dissertation, University of Wisconsin–Madison (2025).  
 [[PDF]](https://www.proquest.com/docview/3285441249?pq-origsite=gscholar&fromopenview=true&sourcetype=Dissertations%20&%20Theses) -->
 
-### Conference Publications
-[C10] [SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks](https://arxiv.org/abs/2603.24755), _NeurIPS 2026_ <br/>
-Gabriel Orlanski, Devjeet Roy, Alexander Yun, **Changho Shin**, Alex Gu, Albert Ge, Dyah Adila, Nicholas Roberts, Frederic Sala, Aws Albarghouthi
+### Selected Publications
 
-[C9] [Curriculum Learning as Transport: Understanding Curricula with Wasserstein Geodesics](https://openreview.net/pdf?id=ZTvbmNBcBW), _COLM 2026_ <br/>
-**Changho Shin**, David Alvarez-Melis
-
-[C8] [CARE: Confounder-Aware Aggregation for Reliable LLM Evaluation](https://openreview.net/pdf?id=3WPDFjZ1UT), _ICML 2026_ <br/>
-Jitian Zhao\*, **Changho Shin\***, Tzu-Heng Huang, Srinath Namburi, Frederic Sala
-
-[C7] [Weak-to-Strong Generalization Through the Data-Centric Lens](https://arxiv.org/abs/2412.03881), _ICLR 2025_ <br/>
+[Weak-to-Strong Generalization Through the Data-Centric Lens](https://arxiv.org/abs/2412.03881), _ICLR 2025_ <br/>
 **Changho Shin**, John Cooper, Frederic Sala
 
-[C6] [Personalize Your LLM: Fake it then Align it](https://arxiv.org/abs/2503.01048), _NAACL 2025 Findings_ <br/>
-Yijing Zhang, Dyah Adila, **Changho Shin**, Frederic Sala
+[Universalizing Weak Supervision](https://arxiv.org/pdf/2112.03865.pdf), _ICLR 2022_ <br/>
+**Changho Shin**, Winfred Li, Harit Vishwakarma, Nicholas Roberts, Frederic Sala
 
-[C5] [OTTER: Improving Zero-Shot Classification via Optimal Transport](https://arxiv.org/abs/2404.08461), _NeurIPS 2024_ <br/>
-**Changho Shin**, Jitian Zhao, Sonia Cromp, Harit Vishwakarma, Frederic Sala
-
-[C4] [Zero-Shot Robustification of Zero-Shot Models](https://arxiv.org/abs/2309.04344), _ICLR 2024_ <br/>Also presented in _NeurIPS 2023 R0-FoMo Workshop_ (**Best Paper Award Honorable Mention**) <br/>
-Dyah Adila\*, **Changho Shin\***, Linrong Cai, Frederic Sala
-
-[C3] [Mitigating Source Bias for Fairer Weak Supervision](https://arxiv.org/abs/2303.17713), _NeurIPS 2023_ <br/>
-**Changho Shin**, Sonia Cromp, Dyah Adila, Frederic Sala
-
-[C2] [Universalizing Weak Supervision](https://arxiv.org/pdf/2112.03865.pdf), _ICLR 2022_ <br/>
-**Changho Shin**, Winfred Li, Harit Vishwakarma, Nicholas Roberts, Frederic Sala <br/>
-
-[C1] [Subtask Gated Networks for Non-Intrusive Load Monitoring](https://www.aaai.org/ojs/index.php/AAAI/article/view/3908), _AAAI 2019_ <br/>
-**Changho Shin**, Sunghwan Joo, Jaeryun Yim, Hyoseop Lee, Taesup Moon, and Wonjong Rhee <br/>
-
-### Journal Publications
-
-[J2] [The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in
-Korea](https://www.nature.com/articles/s41597-019-0212-5.epdf), _Scientific Data_ <br/>
-**Changho Shin**, Eunjung Lee, Jeongyun Han, Jaeryun Yim, Hyoseop Lee, and Wonjong Rhee <br/>
-
-[J1] [Data Requirements for Applying Machine Learning to Energy Disaggregation](https://www.mdpi.com/1996-1073/12/9/1696), _Energies_ <br/>
-**Changho Shin**, Seungeun Rho, Hyoseop Lee, and Wonjong Rhee <br/>
-
-### Workshop Publications
-[W7] [Coarse-to-Fine Category Structure in Child's-View Model Representations](https://openreview.net/pdf?id=yLhdtjekXg), _NeurIPS 2026 DevAI Workshop_ <br/>
-**Changho Shin**, Jeonghwan Cheon, Brenden Lake
-
-[W6] Compositional Self-Improvement, _ICML 2026 CompLearn Workshop_ <br/>
-**Changho Shin**, Daiwei Chen, John Cooper, Brenden Lake, Frederic Sala, Ramya Korlakai Vinayak
-
-[W5] [LLM-Integrated Bayesian State Space Models for Multimodal Time-Series Forecasting](https://berts-workshop.github.io/), _NeurIPS 2025 BERT2S Workshop_ <br/>
-Sungjun Cho, **Changho Shin**, Suenggwan Jo, Xinya Yan, Shourjo Aditya Chaudhuri, Frederic Sala
-
-[W4] [Is Free Self-Alignment Possible?](https://arxiv.org/abs/2406.03642), _NeurIPS 2024 MINT Workshop_ <br/>
-Dyah Adila, **Changho Shin**, Yijing Zhang, Frederic Sala
-
-[W3] [Pool-Search-Demonstrate: Improving Data-wrangling LLMs via better in-context examples](https://openreview.net/forum?id=6Kb3pE9nWQ), _NeurIPS 2023 TRL Workshop_ **(Oral)**<br/>
-**Changho Shin\***, Joon Suk Huh\*, Elina Choi
-
-[W2] [Multimodal Data Curation via Object Detection and Filter Ensembles](https://arxiv.org/abs/2401.12225), _ICCV 2023 DataComp Workshop_ **(Filtering Track Rank #1 (Small))**<br/>
+[Multimodal Data Curation via Object Detection and Filter Ensembles](https://arxiv.org/abs/2401.12225), _ICCV 2023 DataComp Workshop_ **(Filtering Track Rank #1 (Small))**<br/>
 **Changho Shin\***, Tzu-Heng Huang\*, Sui Jiet Tay, Dyah Adila, Frederic Sala
 
-[W1] [Can we get smarter than majority vote? Efficient use of individual rater’s labels for content moderation](https://neurips2022-enlsp.github.io/papers/paper_21.pdf), _NeurIPS 2022 ENLSP Workshop_ <br/>
-**Changho Shin**, Alice Schoenauer Sebag
+[CARE: Confounder-Aware Aggregation for Reliable LLM Evaluation](https://openreview.net/pdf?id=3WPDFjZ1UT), _ICML 2026_ <br/>
+Jitian Zhao\*, **Changho Shin\***, Tzu-Heng Huang, Srinath Namburi, Frederic Sala
+
+[Curriculum Learning as Transport: Understanding Curricula with Wasserstein Geodesics](https://openreview.net/pdf?id=ZTvbmNBcBW), _COLM 2026_ <br/>
+**Changho Shin**, David Alvarez-Melis
 
 ### Honors, Awards & Grants
 * NeurIPS Top Reviewer, 2026
