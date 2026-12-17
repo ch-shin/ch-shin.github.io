@@ -6,7 +6,8 @@ I am a postdoctoral researcher in the Department of Computer Science at Princeto
 My research explores how humans can effectively guide increasingly capable AI systems, and how these systems can, in turn, better understand and support people. I investigate the principles and methods of scalable supervision and oversight, including weak supervision, weak-to-strong generalization, reliable LLM evaluation, and self-improvement. I also study human learning and cognition to help build AI systems that better understand and empower people.
 
 ### News
-* (Oct 2026) Our [paper on hierarchical visual representations in child's-view models](https://openreview.net/pdf?id=yLhdtjekXg) was accepted at the [NeurIPS 2026 DevAI Workshop](https://sites.google.com/view/devai-workshop-2026/)! I’m also grateful to have somehow been recognized as a top reviewer for the NeurIPS 2026 main track. See you in Atlanta!
+* (Dec 2026) [VoirDire](https://arxiv.org/abs/2611.00491), a sequel to CARE (Confounder-Aware Aggregation for Reliable LLM Evaluation), is accepted at ICLR 2027!
+* (Oct 2026) Our [paper on hierarchical visual representations in child's-view models](https://openreview.net/pdf?id=yLhdtjekXg) is accepted at the [NeurIPS 2026 DevAI Workshop](https://sites.google.com/view/devai-workshop-2026/)! I’m also grateful to have somehow been recognized as a top reviewer for the NeurIPS 2026 main track. See you in Atlanta!
 * (Jul 2026) My MSR internship paper with David, [*Curriculum Learning as Transport: Understanding Curricula with Wasserstein Geodesics*](https://openreview.net/pdf?id=ZTvbmNBcBW), is accepted at COLM 2026!
 * (May 2026) Our [paper on confounder-aware LLM judge aggregation](https://openreview.net/pdf?id=3WPDFjZ1UT) is accepted at ICML 2026!
 * (Feb 2026) Started a postdoctoral position at Princeton University.
@@ -31,11 +32,11 @@ My research explores how humans can effectively guide increasingly capable AI sy
 
 ### Recent Work
 
+[VoirDire: Counterfactual Calibration for Reliable LLM-as-a-Judge Aggregation](https://arxiv.org/abs/2611.00491), _ICLR 2027_ <br/>
+**Changho Shin**, Frederic Sala
+
 Modeling Student Arithmetic Reasoning by Distilling Cognitive Priors into Language Models, _Under Review_ <br/>
 Max Gupta\*, **Changho Shin\***, Brenden Lake, Tammy Kwan
-
-[VoirDire: Counterfactual Calibration for Reliable LLM-as-a-Judge Aggregation](https://arxiv.org/abs/2611.00491), _arXiv preprint, 2026_ <br/>
-**Changho Shin**, Frederic Sala
 
 [Compositional Self-Improvement: Promises and Pitfalls](https://arxiv.org/abs/2611.00452), _arXiv preprint, 2026_ <br/>
 **Changho Shin**, Daiwei Chen, Brenden Lake, Frederic Sala, Ramya Korlakai Vinayak
