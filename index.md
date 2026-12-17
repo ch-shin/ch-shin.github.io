@@ -7,13 +7,14 @@ My research explores how humans can effectively guide increasingly capable AI sy
 
 ### News
 * (Dec 2026) [VoirDire](https://arxiv.org/abs/2611.00491), a sequel to CARE (Confounder-Aware Aggregation for Reliable LLM Evaluation), is accepted at ICLR 2027!
+* (Dec 2026) Contributed a task to Scale AI's [RSI-Bench](https://rsi-benchmark.com/), based on our work on [compositional self-improvement](https://arxiv.org/abs/2611.00452).
 * (Oct 2026) Our [paper on hierarchical visual representations in child's-view models](https://openreview.net/pdf?id=yLhdtjekXg) is accepted at the [NeurIPS 2026 DevAI Workshop](https://sites.google.com/view/devai-workshop-2026/)! I’m also grateful to have somehow been recognized as a top reviewer for the NeurIPS 2026 main track. See you in Atlanta!
 * (Jul 2026) My MSR internship paper with David, [*Curriculum Learning as Transport: Understanding Curricula with Wasserstein Geodesics*](https://openreview.net/pdf?id=ZTvbmNBcBW), is accepted at COLM 2026!
 * (May 2026) Our [paper on confounder-aware LLM judge aggregation](https://openreview.net/pdf?id=3WPDFjZ1UT) is accepted at ICML 2026!
 * (Feb 2026) Started a postdoctoral position at Princeton University.
-* (Dec 2025) Defended my Ph.D. dissertation.
+<!-- * (Dec 2025) Defended my Ph.D. dissertation.
 * (Jun 2025) Started my summer internship at MSR New England!
-* (Jan 2025) Our [paper on weak-to-strong generalization](https://arxiv.org/abs/2412.03881) is accepted at ICLR 2025!
+* (Jan 2025) Our [paper on weak-to-strong generalization](https://arxiv.org/abs/2412.03881) is accepted at ICLR 2025! -->
 
 <!-- * (Sep. 2024) Our [paper on effortless label distribution adaptation](https://arxiv.org/abs/2404.08461) is accepted at NeurIPS 2024!
 * (Jun. 2024) New preprint on [free self-alignment](https://arxiv.org/abs/2406.03642)!
